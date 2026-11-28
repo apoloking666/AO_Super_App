@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09111f">
+<title>AO Super App</title>
+<style>
+:root{--bg:#09111f;--panel:#111e32;--panel2:#172943;--blue:#3987ff;--cyan:#35d6e8;--text:#f4f7ff;--muted:#9aacc7;--line:#2a3d5b;--danger:#ff7373;--ok:#5de0ae}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#18365d 0,transparent 34%),var(--bg);color:var(--text);font-family:system-ui,Arial,sans-serif;min-height:100vh}button,input{font:inherit}button{cursor:pointer}.app{max-width:920px;margin:auto;min-height:100vh;padding-bottom:92px}
+header{padding:21px 18px;background:linear-gradient(130deg,#17365f,#101b30 65%,#17365a);border-bottom:1px solid #2b4264}.brand{font-size:25px;font-weight:950}.brand b{background:linear-gradient(120deg,var(--cyan),var(--blue));color:#07101e;padding:5px 9px;border-radius:9px;margin-right:5px}.tag{font-size:12px;color:#c1d2eb;margin-top:6px}
+nav{display:none;grid-template-columns:repeat(4,1fr);gap:7px;padding:11px;background:#0c1728;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}nav button{border:1px solid transparent;background:transparent;color:var(--muted);padding:11px 3px;border-radius:12px;font-weight:750;font-size:12px}nav button.active{color:white;background:#1c3558;border-color:#345b91}
+main{padding:16px}.page{display:none}.page.active{display:block}h2{font-size:21px;margin:4px 0 6px}.sub{font-size:13px;color:var(--muted);margin:0 0 16px}.panel{background:linear-gradient(145deg,#152640,#101b2d);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 12px 30px #0002}
+input{width:100%;padding:13px 14px;background:#091525;color:white;border:1px solid #304563;border-radius:12px;outline:none;margin:6px 0}input:focus{border-color:var(--blue)}input::placeholder{color:#8194b0}
+.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:800;color:white;background:linear-gradient(120deg,var(--blue),#2861d7)}.btn.secondary{background:#263b58;border:1px solid #3b5578}.btn.danger{background:#71333c}.btn:disabled{opacity:.5;cursor:not-allowed}.wide{width:100%}
+.row{display:flex;gap:9px;align-items:center}.grow{flex:1;min-width:0}.muted{color:var(--muted)}.small{font-size:12px;line-height:1.5}.notice{font-size:12px;line-height:1.55;color:#b8c9e2;background:#0b1728;padding:12px;border-radius:12px;margin:12px 0}.error{color:#ff9a9a;font-size:13px;min-height:18px;margin:8px 0}.success{color:var(--ok);font-size:13px;min-height:18px;margin:8px 0}
+.auth-wrap{max-width:540px;margin:22px auto;padding:0 15px}.auth-logo{text-align:center;margin:18px 0 20px}.auth-logo .symbol{font-size:46px}.auth-card{background:linear-gradient(145deg,#172944,#101a2a);border:1px solid #314766;border-radius:20px;padding:18px;box-shadow:0 18px 50px #0005}.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}.auth-tabs button{padding:11px;border-radius:11px;border:1px solid var(--line);background:#0c1829;color:var(--muted);font-weight:800}.auth-tabs button.active{background:#244b80;color:white;border-color:#4779b9}
+.search{display:flex;gap:8px}.search input{flex:1;min-width:0}.song{display:flex;align-items:center;gap:12px;padding:10px;background:#0d192a;border:1px solid #263a56;border-radius:14px;margin:9px 0}.cover{width:54px;height:54px;object-fit:cover;border-radius:10px;background:#243b59}.song-title{font-size:14px;font-weight:800}.artist{font-size:12px;color:var(--muted);margin-top:4px}.round{width:42px;height:42px;border-radius:50%;border:0;background:#29466e;color:white;font-size:17px}
+.recognizer{text-align:center;padding:23px 14px}.mic{width:112px;height:112px;border-radius:50%;border:1px solid #6aa6ff66;background:radial-gradient(circle,#326bdc,#15366b);box-shadow:0 0 0 12px #3987ff12,0 0 45px #3987ff55;color:white;font-size:40px;margin:14px auto 18px;display:grid;place-items:center}.mic.listening{animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 22px #3987ff0b,0 0 55px #35d6e8aa;transform:scale(1.04)}}
+.status{font-size:13px;color:var(--muted);min-height:22px;margin:8px 0}.chat-list{min-height:190px;max-height:48vh;overflow:auto}.bubble{padding:11px 13px;background:#1a2b45;border-radius:14px 14px 14px 4px;margin:9px 0;max-width:86%;overflow-wrap:anywhere}.bubble.mine{margin-left:auto;background:#245fbd;border-radius:14px 14px 4px 14px}.bubble small{display:block;color:#c5d8f4;font-weight:800;margin-bottom:4px}.bubble time{display:block;color:#cfddf0aa;font-size:10px;margin-top:5px}.empty{text-align:center;padding:25px 10px;color:var(--muted);font-size:13px}.player{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#0b1423f5;backdrop-filter:blur(16px);border-top:1px solid #345078;padding:10px max(14px,calc((100vw - 890px)/2));display:none}.player audio{width:100%;height:35px}.now{font-size:12px;font-weight:800;margin:0 0 5px}.profile{text-align:center}.avatar{width:84px;height:84px;border-radius:50%;background:#244b83;display:grid;place-items:center;font-size:32px;margin:0 auto 10px;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.footer{text-align:center;color:#627590;font-size:11px;padding:18px}
+@media(min-width:700px){main{padding:24px}.page{max-width:760px;margin:auto}.auth-wrap{margin-top:38px}nav{padding-left:max(12px,calc((100vw - 920px)/2));padding-right:max(12px,calc((100vw - 920px)/2))}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><b>AO</b> SUPER APP</div><div class="tag">Música, descoberta e conversa num só lugar 🇦🇴</div></header>
+<div id="authScreen" class="auth-wrap">
+ <div class="auth-logo"><div class="symbol">🌐</div><h2>Bem-vindo ao AO Super App</h2><p class="sub">Cria a tua conta ou inicia sessão para continuar.</p></div>
+ <div class="auth-card">
+  <div class="auth-tabs"><button id="tabRegister" class="active">Criar conta</button><button id="tabLogin">Entrar</button></div>
+  <form id="registerForm">
+   <label class="small muted" for="regName">Nome</label><input id="regName" type="text" placeholder="O teu nome" maxlength="50" autocomplete="name" required>
+   <label class="small muted" for="regCity">Cidade (opcional)</label><input id="regCity" type="text" placeholder="Ex.: Luanda" maxlength="50">
+   <label class="small muted" for="regEmail">Email</label><input id="regEmail" type="email" placeholder="teuemail@exemplo.com" autocomplete="email" required>
+   <label class="small muted" for="regPassword">Palavra-passe</label><input id="regPassword" type="password" placeholder="Mínimo 8 caracteres" minlength="8" autocomplete="new-password" required>
+   <label class="small muted" for="regPassword2">Confirmar palavra-passe</label><input id="regPassword2" type="password" placeholder="Repete a palavra-passe" minlength="8" autocomplete="new-password" required>
+   <button class="btn wide" id="createBtn" type="submit">Criar a minha conta</button>
+  </form>
+  <form id="loginForm" hidden>
+   <label class="small muted" for="loginEmail">Email</label><input id="loginEmail" type="email" placeholder="teuemail@exemplo.com" autocomplete="email" required>
+   <label class="small muted" for="loginPassword">Palavra-passe</label><input id="loginPassword" type="password" placeholder="A tua palavra-passe" autocomplete="current-password" required>
+   <button class="btn wide" id="loginBtn" type="submit">Entrar na minha conta</button>
+   <button class="btn secondary wide" id="resetBtn" type="button" style="margin-top:9px">Recuperar palavra-passe</button>
+  </form>
+  <div id="authMessage" class="error" role="status"></div>
+  <div class="notice"><b>Privacidade:</b> a palavra-passe é gerida pelo Firebase Authentication. Este ficheiro não a guarda no telemóvel. Não partilhes a tua palavra-passe com ninguém.</div>
+ </div>
+ <div class="panel" style="margin-top:14px">
+  <b>Configuração inicial necessária</b>
+  <p class="small muted">Para criar contas reais e permitir conversas entre telemóveis, liga este app ao teu projeto Firebase. A configuração web não é a tua palavra-passe nem uma chave privada.</p>
+  <button class="btn secondary wide" id="showConfig">Configurar ligação Firebase</button>
+  <div id="configPanel" hidden style="margin-top:12px">
+   <input id="cfgApiKey" placeholder="apiKey"><input id="cfgAuthDomain" placeholder="authDomain">
+   <input id="cfgDatabaseURL" placeholder="databaseURL"><input id="cfgProjectId" placeholder="projectId">
+   <input id="cfgStorageBucket" placeholder="storageBucket (opcional)"><input id="cfgSenderId" placeholder="messagingSenderId (opcional)"><input id="cfgAppId" placeholder="appId">
+   <button class="btn wide" id="saveConfig">Guardar configuração e ligar</button>
+   <p class="small muted">Encontras estes dados em Firebase Console → Definições do projeto → As tuas aplicações → Aplicação Web.</p>
+  </div>
+ </div>
+</div>
+<nav id="mainNav">
+ <button class="active" data-page="musica">🎵 Música</button><button data-page="identificar">🎙️ Identificar</button><button data-page="chat">💬 Chat</button><button data-page="perfil">👤 Perfil</button>
+</nav>
+<main id="mainApp" hidden>
+<section class="page active" id="page-musica"><h2>Descobre música</h2><p class="sub">Pesquisa músicas e ouve pré-visualizações disponíveis.</p><div class="panel"><div class="search"><input id="query" type="text" placeholder="Nome da música ou artista…"><button class="btn" id="searchBtn">Pesquisar</button></div><div id="results"><div class="empty">🔎 As tuas próximas descobertas começam aqui.</div></div></div></section>
+<section class="page" id="page-identificar"><h2>Que música está a tocar?</h2><p class="sub">Ouve alguns segundos e tenta descobrir o nome da música.</p><div class="panel recognizer"><div class="small muted">AO MUSIC ID</div><button class="mic" id="micBtn">🎙️</button><h3 id="recTitle">Toca para identificar</h3><div class="status" id="recStatus">Autoriza o microfone quando o navegador pedir.</div><button class="btn secondary" id="stopBtn" disabled>Parar gravação</button><div id="matchResult"></div></div><div class="notice">A captura de áudio está preparada, mas o reconhecimento real depende de um serviço externo ligado ao endpoint seguro <code>/api/recognize</code>. Não coloques chaves privadas neste HTML.</div></section>
+<section class="page" id="page-chat"><h2>Chat AO</h2><p class="sub">As mensagens são sincronizadas pelo Firebase para os utilizadores autenticados.</p><div class="panel"><div class="row" style="justify-content:space-between"><b id="chatRoomLabel">Conversa pública AO</b><span class="small muted" id="chatStatus">A ligar…</span></div><div class="chat-list" id="messages"><div class="empty">A carregar mensagens…</div></div><div class="row"><input id="messageInput" type="text" placeholder="Escreve uma mensagem…" maxlength="1000"><button class="btn" id="sendBtn">Enviar</button></div><p class="small muted">As mensagens desta sala podem ser vistas por todos os membros autenticados.</p></div></section>
+<section class="page" id="page-perfil"><h2>O teu perfil</h2><p class="sub">Os teus dados básicos da conta.</p><div class="panel profile"><div class="avatar" id="avatar">😎</div><h3 id="profileName">Utilizador</h3><p class="small muted" id="profileEmail"></p><p class="small muted" id="profileCity"></p><button class="btn secondary wide" id="logoutBtn">Terminar sessão</button></div></section>
+</main>
+<div class="footer" id="appFooter">AO Super App • Conta necessária para utilizar a aplicação</div>
+</div>
+<div class="player" id="player"><div class="now" id="nowPlaying">A preparar música…</div><audio id="audio" controls playsinline></audio></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let app=null,auth=null,db=null,currentUser=null,currentProfile=null,chatListener=null,mediaRecorder=null,recordedChunks=[],recordingTimer=null;
+const defaultConfig={apiKey:'',authDomain:'',databaseURL:'',projectId:'',storageBucket:'',messagingSenderId:'',appId:''};
+let firebaseConfig=JSON.parse(localStorage.getItem('ao_firebase_config')||'null')||defaultConfig;
+function setAuthMessage(message,ok=false){$('authMessage').textContent=message;$('authMessage').className=ok?'success':'error'}
+function fillConfig(){ $('cfgApiKey').value=firebaseConfig.apiKey||'';$('cfgAuthDomain').value=firebaseConfig.authDomain||'';$('cfgDatabaseURL').value=firebaseConfig.databaseURL||'';$('cfgProjectId').value=firebaseConfig.projectId||'';$('cfgStorageBucket').value=firebaseConfig.storageBucket||'';$('cfgSenderId').value=firebaseConfig.messagingSenderId||'';$('cfgAppId').value=firebaseConfig.appId||''}
+function readConfig(){return {apiKey:$('cfgApiKey').value.trim(),authDomain:$('cfgAuthDomain').value.trim(),databaseURL:$('cfgDatabaseURL').value.trim(),projectId:$('cfgProjectId').value.trim(),storageBucket:$('cfgStorageBucket').value.trim(),messagingSenderId:$('cfgSenderId').value.trim(),appId:$('cfgAppId').value.trim()}}
+function configValid(c){return !!(c.apiKey&&c.authDomain&&c.projectId&&c.appId&&c.databaseURL)}
+function connectFirebase(){
+ if(!configValid(firebaseConfig)){setAuthMessage('Primeiro configura a ligação Firebase abaixo.');return false}
+ try{
+  if(!firebase.apps.length)app=firebase.initializeApp(firebaseConfig);else app=firebase.app();
+  auth=firebase.auth();db=firebase.database();
+  auth.onAuthStateChanged(async user=>{
+   currentUser=user||null;
+   if(user){await loadProfile();showApp()}else{showAuth()}
+  });
+  return true;
+ }catch(e){setAuthMessage('Erro na configuração Firebase: '+e.message);return false}
+}
+$('showConfig').addEventListener('click',()=>{$('configPanel').hidden=!$('configPanel').hidden;fillConfig()});
+$('saveConfig').addEventListener('click',()=>{
+ firebaseConfig=readConfig();if(!configValid(firebaseConfig)){setAuthMessage('Preenche apiKey, authDomain, databaseURL, projectId e appId.');return}
+ localStorage.setItem('ao_firebase_config',JSON.stringify(firebaseConfig));setAuthMessage('Configuração guardada. A ligar ao Firebase…',true);connectFirebase();
+});
+function chooseAuth(which){
+ const reg=which==='register';$('registerForm').hidden=!reg;$('loginForm').hidden=reg;
+ $('tabRegister').classList.toggle('active',reg);$('tabLogin').classList.toggle('active',!reg);setAuthMessage('');
+}
+$('tabRegister').addEventListener('click',()=>chooseAuth('register'));$('tabLogin').addEventListener('click',()=>chooseAuth('login'));
+$('registerForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!auth){setAuthMessage('Configura primeiro o Firebase.');return}
+ const name=$('regName').value.trim(),city=$('regCity').value.trim(),email=$('regEmail').value.trim(),pass=$('regPassword').value,pass2=$('regPassword2').value;
+ if(pass.length<8){setAuthMessage('A palavra-passe deve ter pelo menos 8 caracteres.');return}
+ if(pass!==pass2){setAuthMessage('As palavras-passe não coincidem.');return}
+ $('createBtn').disabled=true;setAuthMessage('A criar a tua conta…',true);
+ try{
+  const cred=await auth.createUserWithEmailAndPassword(email,pass);
+  await cred.user.updateProfile({displayName:name});
+  await db.ref('users/'+cred.user.uid).set({name,city,email,createdAt:firebase.database.ServerValue.TIMESTAMP});
+  currentProfile={name,city,email};showApp();
+ }catch(err){setAuthMessage(firebaseError(err))}
+ finally{$('createBtn').disabled=false}
+});
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();if(!auth){setAuthMessage('Configura primeiro o Firebase.');return}
+ $('loginBtn').disabled=true;setAuthMessage('A iniciar sessão…',true);
+ try{await auth.signInWithEmailAndPassword($('loginEmail').value.trim(),$('loginPassword').value)}
+ catch(err){setAuthMessage(firebaseError(err))}
+ finally{$('loginBtn').disabled=false}
+});
+$('resetBtn').addEventListener('click',async()=>{
+ if(!auth){setAuthMessage('Configura primeiro o Firebase.');return}
+ const email=$('loginEmail').value.trim();if(!email){setAuthMessage('Escreve o teu email no campo acima.');return}
+ try{await auth.sendPasswordResetEmail(email);setAuthMessage('Enviámos um email para redefinir a palavra-passe, se a conta existir.',true)}catch(err){setAuthMessage(firebaseError(err))}
+});
+function firebaseError(err){
+ const map={'auth/email-already-in-use':'Este email já tem uma conta. Entra na tua conta.','auth/invalid-email':'O email não é válido.','auth/weak-password':'Escolhe uma palavra-passe mais forte (mínimo 8 caracteres).','auth/user-not-found':'Conta não encontrada. Verifica o email.','auth/wrong-password':'Palavra-passe incorreta.','auth/invalid-credential':'Email ou palavra-passe incorretos.','auth/network-request-failed':'Sem ligação à internet.','auth/operation-not-allowed':'Ativa Email/Palavra-passe em Firebase Authentication.','PERMISSION_DENIED':'A base de dados recusou a operação. Verifica as regras Firebase.'};
+ return map[err.code]||err.message||'Ocorreu um erro. Tenta novamente.';
+}
+async function loadProfile(){
+ try{const snap=await db.ref('users/'+currentUser.uid).once('value');currentProfile=snap.val()||{name:currentUser.displayName||'Utilizador',email:currentUser.email,city:''}}
+ catch(e){currentProfile={name:currentUser.displayName||'Utilizador',email:currentUser.email,city:''}}
+}
+function showAuth(){
+ $('authScreen').hidden=false;$('mainNav').style.display='none';$('mainApp').hidden=true;$('appFooter').textContent='AO Super App • Cria uma conta ou inicia sessão para continuar';
+}
+function showApp(){
+ if(!currentUser)return;
+ $('authScreen').hidden=true;$('mainNav').style.display='grid';$('mainApp').hidden=false;$('appFooter').textContent='AO Super App • Sessão iniciada';
+ $('profileName').textContent=currentProfile?.name||currentUser.displayName||'Utilizador';$('profileEmail').textContent=currentUser.email||'';$('profileCity').textContent=currentProfile?.city||'';
+ renderMessagesPlaceholder();startChatListener();
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+b.dataset.page));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b))}));
+$('logoutBtn').addEventListener('click',async()=>{if(auth)await auth.signOut();$('player').style.display='none';$('audio').pause()});
+function renderMessagesPlaceholder(){ $('messages').innerHTML='<div class="empty">A carregar mensagens…</div>'}
+function startChatListener(){
+ if(!db||!currentUser)return;
+ if(chatListener)db.ref('chat_ao').off('child_added',chatListener);
+ $('chatStatus').textContent='Ligado';
+ chatListener=snap=>{const m=snap.val();if(!m)return;appendMessage(m,snap.key)};
+ db.ref('chat_ao').limitToLast(100).on('child_added',chatListener,err=>{$('chatStatus').textContent='Erro';console.error(err)});
+}
+function appendMessage(m,key){
+ const empty=$('messages').querySelector('.empty');if(empty)empty.remove();
+ if($('messages').querySelector('[data-key="'+key+'"]'))return;
+ const bubble=document.createElement('div');bubble.className='bubble'+(m.uid===currentUser?.uid?' mine':'');bubble.dataset.key=key;
+ const who=document.createElement('small');who.textContent=m.name||'Utilizador';
+ const body=document.createElement('div');body.textContent=m.text||'';
+ const time=document.createElement('time');time.textContent=m.createdAt?new Date(m.createdAt).toLocaleString('pt-PT'):'Agora';
+ bubble.append(who,body,time);$('messages').append(bubble);$('messages').scrollTop=$('messages').scrollHeight;
+}
+async function sendMessage(){
+ if(!currentUser){showAuth();return}
+ const text=$('messageInput').value.trim();if(!text)return;
+ $('sendBtn').disabled=true;
+ try{await db.ref('chat_ao').push({uid:currentUser.uid,name:currentProfile?.name||currentUser.displayName||'Utilizador',text,createdAt:firebase.database.ServerValue.TIMESTAMP});$('messageInput').value=''}
+ catch(e){alert('Não foi possível enviar. Verifica a ligação e as regras Firebase.')}
+ finally{$('sendBtn').disabled=false}
+}
+$('sendBtn').addEventListener('click',sendMessage);$('messageInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendMessage()});
+async function searchMusic(){
+ const term=$('query').value.trim();if(!term)return;$('results').textContent='A pesquisar…';$('searchBtn').disabled=true;
+ try{
+  const r=await fetch('https://itunes.apple.com/search?term='+encodeURIComponent(term)+'&media=music&entity=song&limit=20');if(!r.ok)throw Error('Pesquisa indisponível.');
+  const data=await r.json();$('results').replaceChildren();
+  if(!data.results?.length){$('results').innerHTML='<div class="empty">Não encontrámos resultados.</div>';return}
+  data.results.forEach(t=>{
+   const card=document.createElement('div');card.className='song';const img=document.createElement('img');img.className='cover';img.alt='Capa do álbum';img.src=t.artworkUrl100||'';
+   const info=document.createElement('div');info.className='grow';const title=document.createElement('div');title.className='song-title';title.textContent=t.trackName;const artist=document.createElement('div');artist.className='artist';artist.textContent=t.artistName;info.append(title,artist);
+   const play=document.createElement('button');play.className='round';play.textContent='▶';play.addEventListener('click',()=>playTrack(t.previewUrl,t.trackName,t.artistName));card.append(img,info,play);$('results').append(card);
+  });
+ }catch(e){$('results').textContent=e.message||'Erro na pesquisa.'}finally{$('searchBtn').disabled=false}
+}
+$('searchBtn').addEventListener('click',searchMusic);$('query').addEventListener('keydown',e=>{if(e.key==='Enter')searchMusic()});
+function playTrack(url,title,artist){if(!url){alert('Esta música não tem pré-visualização disponível.');return}$('audio').src=url;$('nowPlaying').textContent='♪ '+title+' — '+artist;$('player').style.display='block';$('audio').play().catch(()=>alert('Toca no botão de reprodução do leitor.'))}
+async function startRecognition(){
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){$('recStatus').textContent='Este navegador não suporta gravação de áudio.';return}
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});recordedChunks=[];mediaRecorder=new MediaRecorder(stream);
+  mediaRecorder.ondataavailable=e=>{if(e.data.size)recordedChunks.push(e.data)};
+  mediaRecorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());clearTimeout(recordingTimer);$('micBtn').classList.remove('listening');$('micBtn').disabled=false;$('stopBtn').disabled=true;$('recStatus').textContent='A verificar áudio…';await identifyRecording(new Blob(recordedChunks,{type:mediaRecorder.mimeType||'audio/webm'}))};
+  mediaRecorder.start();$('micBtn').classList.add('listening');$('micBtn').disabled=true;$('stopBtn').disabled=false;$('recTitle').textContent='A ouvir…';$('recStatus').textContent='Deixa a música tocar por alguns segundos.';recordingTimer=setTimeout(()=>{if(mediaRecorder?.state==='recording')mediaRecorder.stop()},10000);
+ }catch(e){$('recStatus').textContent=e.name==='NotAllowedError'?'Permite o acesso ao microfone nas definições do navegador.':'Não foi possível iniciar o microfone.'}
+}
+function stopRecognition(){if(mediaRecorder?.state==='recording')mediaRecorder.stop()}
+$('micBtn').addEventListener('click',startRecognition);$('stopBtn').addEventListener('click',stopRecognition);
+async function identifyRecording(blob){
+ $('matchResult').replaceChildren();
+ try{
+  const form=new FormData();form.append('audio',blob,'sample.webm');const r=await fetch('/api/recognize',{method:'POST',body:form});
+  if(r.status===404)throw Error('O serviço de identificação ainda não está instalado no servidor.');
+  if(!r.ok)throw Error('O serviço de reconhecimento não respondeu corretamente.');
+  const data=await r.json();if(!data.title||!data.artist)throw Error('Não foi possível reconhecer a música. Tenta novamente.');
+  $('recTitle').textContent='Música encontrada!';const box=document.createElement('div');box.className='song';const info=document.createElement('div');info.className='grow';const t=document.createElement('div');t.className='song-title';t.textContent=data.title;const a=document.createElement('div');a.className='artist';a.textContent=data.artist;info.append(t,a);box.append(info);
+  if(data.song_link){const link=document.createElement('a');link.href=data.song_link;link.target='_blank';link.rel='noopener noreferrer';link.textContent='Abrir música';link.className='btn';box.append(link)}$('matchResult').append(box);$('recStatus').textContent='Identificação concluída.';
+ }catch(e){$('recTitle').textContent='Não foi possível identificar';$('recStatus').textContent=e.message}
+}
+fillConfig();
+if(configValid(firebaseConfig))connectFirebase();else showAuth();
+</script>
+</body></html>
